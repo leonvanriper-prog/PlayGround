@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10162c">
+<title>Blocktown: Foam Tag</title>
+<style>
+:root{--ink:#f4f4ff;--muted:#a9b2d0;--panel:#171d37;--line:#ffffff20;--mint:#73f4c4;--pink:#ff75b5;--yellow:#ffd86b}
+*{box-sizing:border-box}body{margin:0;background:#10162c;color:var(--ink);font:500 15px/1.35 ui-rounded,system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}button{font:inherit;color:inherit;border:1px solid var(--line);background:#242b4c;border-radius:12px;padding:9px 13px;cursor:pointer;transition:.15s}button:hover{transform:translateY(-1px);background:#30395f}button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.wrap{height:100dvh;min-height:500px;display:flex;flex-direction:column;max-width:1500px;margin:auto;padding:14px 18px 18px;gap:12px}.topbar{display:flex;align-items:center;gap:15px;min-height:54px}.brand{font-weight:950;font-size:20px;letter-spacing:.02em;white-space:nowrap}.brand b{color:var(--mint)}.tagline{color:var(--muted);font-size:13px}.spacer{flex:1}.pill{border:1px solid var(--line);background:#171d37;padding:8px 12px;border-radius:999px;font-size:13px;white-space:nowrap}.pill strong{color:var(--mint)}.warning{color:#ffd98e;background:#342b25;border-color:#805b39}.game-shell{position:relative;min-height:0;flex:1;background:#202c48;border:1px solid #ffffff24;border-radius:22px;overflow:hidden;box-shadow:0 20px 70px #0005}canvas{display:block;width:100%;height:100%;image-rendering:auto;touch-action:none}.hud{position:absolute;inset:14px 14px auto;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}.hud-left,.hud-right{display:flex;gap:8px;align-items:flex-start}.hud .pill,.hud button{pointer-events:auto;box-shadow:0 5px 16px #0c112555}.status{background:#12192cdd;backdrop-filter:blur(8px);padding:10px 13px;border-radius:14px;border:1px solid var(--line);min-width:145px}.status small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em}.status strong{font-size:20px}.phone-btn{border-color:#6b76a3;background:#242d50}.phone-btn span{font-size:17px;margin-right:5px}.toast{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:#11172beF;border:1px solid #ffffff25;border-radius:999px;padding:10px 17px;color:#e8edff;box-shadow:0 8px 25px #0006;white-space:nowrap;pointer-events:none;transition:opacity .25s}.toast.hidden{opacity:0}.help{position:absolute;left:16px;bottom:15px;color:#d4dbf2;background:#11172bbd;border:1px solid #ffffff20;border-radius:12px;padding:8px 11px;font-size:12px;backdrop-filter:blur(5px)}.help b{color:white}.phone{display:none;position:absolute;right:18px;top:76px;width:min(310px,calc(100% - 36px));padding:17px;background:#171d37f5;border:1px solid #ffffff30;border-radius:22px;box-shadow:0 18px 50px #0008;z-index:4}.phone.open{display:block;animation:pop .18s ease-out}@keyframes pop{from{transform:translateY(7px) scale(.98);opacity:.4}to{transform:none;opacity:1}}.phone-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.phone-icon{font-size:24px}.phone-head strong{font-size:17px}.phone-head small{display:block;color:var(--muted)}.close{margin-left:auto;padding:5px 10px}.app-card{border:1px solid var(--line);background:#202746;border-radius:15px;padding:12px;margin:9px 0}.app-card h3{margin:0 0 7px;font-size:14px;color:var(--mint)}.app-card p{margin:0;color:#d4dbf2;font-size:13px}.task{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #ffffff12;font-size:13px}.task:first-of-type{border-top:0}.done{color:var(--mint)}.toggle-row{display:flex;align-items:center;justify-content:space-between;font-size:13px}.modal-shade{position:absolute;inset:0;display:grid;place-items:center;background:#090e1ac9;z-index:5;padding:20px}.modal{width:min(490px,100%);background:#1b2340;border:1px solid #ffffff30;border-radius:24px;padding:27px;box-shadow:0 24px 80px #0009}.modal h1{font-size:30px;line-height:1.04;margin:0 0 10px;letter-spacing:-.04em}.modal h1 em{font-style:normal;color:var(--mint)}.modal p{color:#c3cbe3;margin:10px 0}.modal .alert{padding:10px 12px;border-radius:12px;background:#352d24;color:#ffdfa8;border:1px solid #745b38;font-size:13px}.modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.primary{background:var(--mint);color:#11251f;border:0;font-weight:850;padding:11px 17px}.secondary{background:#252e50}.sound-note{font-size:12px!important;color:#9da8c8!important}.touch-controls{display:none;position:absolute;bottom:55px;left:14px;right:14px;justify-content:space-between;pointer-events:none}.touch-controls button{pointer-events:auto;width:52px;height:52px;border-radius:50%;font-weight:900;background:#12192cd9}.touch-dpad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,42px);gap:3px}.touch-dpad button{width:44px;height:42px;border-radius:12px;padding:0}.touch-dpad .up{grid-column:2}.touch-dpad .left{grid-column:1;grid-row:2}.touch-dpad .down{grid-column:2;grid-row:2}.touch-dpad .right{grid-column:3;grid-row:2}.fire-touch{align-self:end;width:68px!important;height:68px!important;background:#ff75b5!important;color:#271020;font-size:12px}
+@media(max-width:760px){.wrap{padding:9px;gap:7px;min-height:400px}.topbar{gap:7px;min-height:40px}.brand{font-size:16px}.tagline{display:none}.pill{padding:6px 9px;font-size:11px}.warning{display:none}.game-shell{border-radius:16px}.hud{inset:9px 9px auto}.status{min-width:100px;padding:7px 9px}.status strong{font-size:17px}.phone-btn{padding:7px 9px}.help{display:none}.touch-controls{display:flex}.toast{bottom:12px;font-size:12px;padding:8px 12px}.modal{padding:22px}.modal h1{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar"><div class="brand">BLOCKTOWN <b>★</b></div><div class="tagline">Foam Tag • a tiny neighborhood sandbox</div><div class="spacer"></div><div class="pill">⭐ <strong id="scoreTop">0</strong> tags</div><div class="pill warning">ⓘ Cartoon action only</div></header>
+  <main class="game-shell" id="gameShell">
+    <canvas id="game" aria-label="Top-down cartoon neighborhood game"></canvas>
+    <div class="hud"><div class="hud-left"><div class="status"><small>Neighborhood goal</small><strong><span id="score">0</span> / 5</strong></div></div><div class="hud-right"><button class="phone-btn" id="phoneBtn"><span>📱</span> Phone <kbd>P</kbd></button></div></div>
+    <div class="help"><b>WASD</b> move · <b>Mouse</b> aim · <b>Click / Space</b> foam tag · <b>E</b> bathroom · <b>P</b> phone</div>
+    <div class="touch-controls"><div class="touch-dpad"><button class="up" data-key="w">▲</button><button class="left" data-key="a">◀</button><button class="down" data-key="s">▼</button><button class="right" data-key="d">▶</button></div><button class="fire-touch" id="touchFire">TAG!</button></div>
+    <div class="toast" id="toast">Hey! Walk around and tag five neighbors with foam darts.</div>
+    <aside class="phone" id="phone" aria-label="Phone apps">
+      <div class="phone-head"><span class="phone-icon">📱</span><div><strong>BlockPhone</strong><small>Neighborhood mode</small></div><button class="close" id="closePhone" aria-label="Close phone">✕</button></div>
+      <div class="app-card"><h3>🗺️ What's up?</h3><p id="phoneMessage">Tag five neighbors for today's silly challenge. They pop back up after a little rest!</p></div>
+      <div class="app-card"><h3>✅ Tiny missions</h3><div class="task"><span>Tag 5 neighbors</span><span class="task-progress" id="taskTags">0 / 5</span></div><div class="task"><span>Visit the restroom</span><span class="task-progress" id="taskBath">Not yet</span></div><div class="task"><span>Call a friend</span><button id="callFriend" style="padding:4px 8px;font-size:11px">Call</button></div></div>
+      <div class="app-card"><div class="toggle-row"><span>🔴 Silly red splats</span><button id="splatsToggle" aria-pressed="true">ON</button></div><p style="margin-top:7px;font-size:11px">Purely cartoon confetti. Turn off anytime.</p></div>
+      <div class="app-card"><h3>☎️ Contacts</h3><p>Mom: “Be kind, have fun!”</p></div>
+    </aside>
+    <div class="modal-shade" id="intro">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+        <h1 id="introTitle">Welcome to <em>Blocktown!</em></h1>
+        <p>Grab your foam popper, explore the neighborhood, and complete a goofy phone challenge. Neighbors are friendly cartoon characters who bounce right back after a tag.</p>
+        <p class="alert"><b>Content warning:</b> playful blaster action and optional tiny red cartoon splats. No realistic blood or gore. Switch splats off in your phone settings.</p>
+        <p>NPCs sometimes need a restroom break. They use the little bathroom building—no bodily details are shown.</p>
+        <div class="modal-actions"><button class="primary" id="playBtn">Let’s play</button><button class="secondary" id="quietBtn">Play with splats off</button></div>
+        <p class="sound-note">Move: WASD / arrow keys · Aim: mouse · Tag: click or Space · Phone: P · Restroom: E</p>
+      </section>
+    </div>
+  </main>
+</div>
+<script>
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+const shell=document.getElementById('gameShell');
+const ui={score:document.getElementById('score'),scoreTop:document.getElementById('scoreTop'),taskTags:document.getElementById('taskTags'),taskBath:document.getElementById('taskBath'),phone:document.getElementById('phone'),phoneBtn:document.getElementById('phoneBtn'),toast:document.getElementById('toast'),intro:document.getElementById('intro'),phoneMessage:document.getElementById('phoneMessage')};
+const WORLD={w:1500,h:980},player={x:690,y:500,r:16,speed:210,angle:0};
+let vw=900,vh=600,dpr=1,camera={x:0,y:0},score=0,visitedBathroom=false,splats=true,phoneOpen=false,lastTime=0,toastTimer=0,shootCooldown=0,started=false;
+const keys={},shots=[],particles=[],npcColors=['#ff8b76','#ffd45f','#8ddcff','#bb95ff','#ff8ec0','#8be0a4','#f3a761','#92a9ff'];
+const bathroom={x:1195,y:165,w:150,h:115};
+const buildings=[
+ {x:90,y:95,w:280,h:170,c:'#e6b474',name:'CORNER SHOP',roof:'#f8d7a4'},
+ {x:430,y:80,w:270,h:190,c:'#81b6b0',name:'REC CENTER',roof:'#b5dfd4'},
+ {x:825,y:85,w:245,h:180,c:'#d98583',name:'PIZZA PLACE',roof:'#f4b4a1'},
+ {x:1120,y:85,w:220,h:175,c:'#7798c9',name:'RESTROOM',roof:'#b5cafa'},
+ {x:90,y:690,w:280,h:180,c:'#95a9d8',name:'LIBRARY',roof:'#c4d2f3'},
+ {x:475,y:700,w:300,h:175,c:'#cf9bc4',name:'ART CLUB',roof:'#f2c8e5'},
+ {x:930,y:700,w:360,h:185,c:'#d9a968',name:'SUNNY HOMES',roof:'#f5d69d'}
+];
+const npcs=Array.from({length:8},(_,i)=>({x:390+(i%4)*205,y:380+Math.floor(i/4)*205,angle:Math.random()*6.28,color:npcColors[i],name:['Milo','Pip','Sunny','Jo','Bean','Rae','Kit','Bo'][i],r:15,tagged:0,need:Math.random()*20+8,going:false,wait:0,walk:0}));
+function resize(){const rect=shell.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);vw=rect.width;vh=rect.height;canvas.width=Math.round(vw*dpr);canvas.height=Math.round(vh*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+new ResizeObserver(resize).observe(shell);resize();
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function showToast(text,duration=2300){ui.toast.textContent=text;ui.toast.classList.remove('hidden');toastTimer=duration}
+function updateScore(){ui.score.textContent=score;ui.scoreTop.textContent=score;ui.taskTags.textContent=Math.min(score,5)+' / 5';ui.phoneMessage.textContent=score>=5?'Challenge complete! You’re the friendliest foam-tag champ in Blocktown.':'Tag '+(5-score)+' more neighbor'+(score===4?'':'s')+' to finish today’s silly challenge.'}
+function togglePhone(force){phoneOpen=force??!phoneOpen;ui.phone.classList.toggle('open',phoneOpen)}
+function startGame(off=false){if(off)splats=false;ui.intro.style.display='none';started=true;showToast('Find a neighbor, aim, and pop a foam dart!')}
+document.getElementById('playBtn').addEventListener('click',()=>startGame());document.getElementById('quietBtn').addEventListener('click',()=>startGame(true));
+ui.phoneBtn.addEventListener('click',()=>togglePhone());document.getElementById('closePhone').addEventListener('click',()=>togglePhone(false));
+document.getElementById('splatsToggle').addEventListener('click',e=>{splats=!splats;e.currentTarget.textContent=splats?'ON':'OFF';e.currentTarget.setAttribute('aria-pressed',String(splats));showToast(splats?'Cartoon splats on.':'Cartoon splats off.')});
+document.getElementById('callFriend').addEventListener('click',()=>{showToast('📞 Pip: “Meet me by the park!”');ui.phoneMessage.textContent='Pip says: “Meet me by the park!”'});
+window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();keys[k]=true;if(k==='p'&&!e.repeat)togglePhone();if(k==='escape')togglePhone(false);if(k===' '&&!e.repeat&&started)shoot()});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect(),mx=e.clientX-r.left-camera.x,my=e.clientY-r.top-camera.y;player.angle=Math.atan2(my-player.y,mx-player.x)});
+canvas.addEventListener('pointerdown',e=>{if(started&&e.button===0){const r=canvas.getBoundingClientRect();player.angle=Math.atan2(e.clientY-r.top-camera.y-player.y,e.clientX-r.left-camera.x-player.x);shoot()}});
+document.querySelectorAll('.touch-dpad button').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
+document.getElementById('touchFire').addEventListener('pointerdown',e=>{e.preventDefault();shoot()});
+function shoot(){if(!started||shootCooldown>0)return;shootCooldown=.34;shots.push({x:player.x+Math.cos(player.angle)*22,y:player.y+Math.sin(player.angle)*22,vx:Math.cos(player.angle)*620,vy:Math.sin(player.angle)*620,t:.55});for(const n of npcs){if(n.tagged>0||n.going)continue;const dx=n.x-player.x,dy=n.y-player.y,along=dx*Math.cos(player.angle)+dy*Math.sin(player.angle),side=Math.abs(dx*Math.sin(player.angle)-dy*Math.cos(player.angle));if(along>0&&along<320&&side<22){n.tagged=2.8;score++;updateScore();showToast(n.name+' got foam-tagged! Boing!');if(splats)for(let i=0;i<8;i++)particles.push({x:n.x,y:n.y,vx:(Math.random()-.5)*140,vy:(Math.random()-.5)*140,t:.55,color:i%2?'#ff6480':'#ffb2c1'});break}}}
+function interact(){const d=Math.hypot(player.x-(bathroom.x+bathroom.w/2),player.y-(bathroom.y+bathroom.h/2));if(d<115){visitedBathroom=true;ui.taskBath.textContent='✓ Done';ui.taskBath.classList.add('done');showToast('Restroom visited! Nice and private 🚻');}else showToast('Walk up to the restroom building and press E.')}
+
+function update(dt){if(!started)return;shootCooldown=Math.max(0,shootCooldown-dt);toastTimer-=dt*1000;if(toastTimer<=0)ui.toast.classList.add('hidden');
+ let mx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),my=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);if(mx||my){const l=Math.hypot(mx,my);player.x+=mx/l*player.speed*dt;player.y+=my/l*player.speed*dt;player.angle=Math.atan2(my,mx)}player.x=clamp(player.x,25,WORLD.w-25);player.y=clamp(player.y,25,WORLD.h-25);
+ if(keys.e){keys.e=false;interact()}
+ for(const n of npcs){if(n.tagged>0){n.tagged-=dt;if(n.tagged<=0){n.x=330+Math.random()*800;n.y=340+Math.random()*300;n.need=18+Math.random()*20;}continue}if(n.going){const tx=bathroom.x+bathroom.w/2,ty=bathroom.y+bathroom.h+14,dx=tx-n.x,dy=ty-n.y,d=Math.hypot(dx,dy);if(d>8){n.x+=dx/d*65*dt;n.y+=dy/d*65*dt;n.angle=Math.atan2(dy,dx)}else{n.wait+=dt;if(n.wait>4){n.going=false;n.wait=0;n.need=27+Math.random()*20;n.x=tx-40+Math.random()*80;n.y=ty+25;}}continue}
+ n.need-=dt;if(n.need<=0){n.going=true;showToast(n.name+' is heading to the restroom 🚻');continue}n.walk-=dt;if(n.walk<=0){n.walk=1+Math.random()*2;n.angle+=(Math.random()-.5)*2.1}n.x+=Math.cos(n.angle)*13*dt;n.y+=Math.sin(n.angle)*13*dt;if(n.x<330||n.x>1090)n.angle=Math.PI-n.angle;if(n.y<325||n.y>650)n.angle=-n.angle;n.x=clamp(n.x,320,1100);n.y=clamp(n.y,320,660)}
+ for(let i=shots.length-1;i>=0;i--){const s=shots[i];s.x+=s.vx*dt;s.y+=s.vy*dt;s.t-=dt;if(s.t<=0)shots.splice(i,1)}for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;p.t-=dt;if(p.t<=0)particles.splice(i,1)}
+ const maxX=Math.max(0,WORLD.w-vw),maxY=Math.max(0,WORLD.h-vh);camera.x=clamp(player.x-vw/2,0,maxX);camera.y=clamp(player.y-vh/2,0,maxY);
+}
+function rr(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}}
+function drawGround(){ctx.fillStyle='#779d77';ctx.fillRect(0,0,WORLD.w,WORLD.h);
+ // soft lawn patches and city blocks
+ for(let y=20;y<WORLD.h;y+=46){for(let x=15;x<WORLD.w;x+=54){ctx.fillStyle=((x+y)%3?'#83a77c':'#719675');ctx.globalAlpha=.2;ctx.fillRect(x,y,28,20)}}ctx.globalAlpha=1;
+ // roads, sidewalks, lane markings
+ ctx.fillStyle='#c9c4a9';ctx.fillRect(0,286,WORLD.w,250);ctx.fillRect(720,0,120,WORLD.h);
+ ctx.fillStyle='#555f6a';ctx.fillRect(0,305,WORLD.w,212);ctx.fillRect(739,0,82,WORLD.h);
+ ctx.strokeStyle='#e7d89a';ctx.lineWidth=4;ctx.setLineDash([24,22]);ctx.beginPath();ctx.moveTo(0,411);ctx.lineTo(WORLD.w,411);ctx.moveTo(780,0);ctx.lineTo(780,WORLD.h);ctx.stroke();ctx.setLineDash([]);
+ // crosswalks
+ for(let i=0;i<6;i++){ctx.fillStyle='#f0ead4';ctx.fillRect(696+i*15,310,9,36);ctx.fillRect(696+i*15,475,9,36);ctx.fillRect(650,350+i*14,38,8);ctx.fillRect(825,350+i*14,38,8)}
+ // park plaza
+ rr(365,545,345,128,24,'#659b73','#a8c494');ctx.fillStyle='#8cb878';ctx.beginPath();ctx.ellipse(537,608,100,35,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d3c7a6';ctx.beginPath();ctx.arc(540,603,27,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffffff';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.fillText('NEIGHBORHOOD PARK',537,658);
+}
+function drawBuilding(b){ctx.save();ctx.shadowColor='#17232a55';ctx.shadowBlur=14;ctx.shadowOffsetY=9;rr(b.x,b.y,b.w,b.h,16,b.c,'#ffffff6b');ctx.restore();rr(b.x+9,b.y+9,b.w-18,b.h-18,12,b.roof);ctx.fillStyle='#ffffff30';ctx.fillRect(b.x+19,b.y+19,b.w-38,4);ctx.fillStyle='#324357';ctx.font='900 13px system-ui';ctx.textAlign='center';ctx.fillText(b.name,b.x+b.w/2,b.y+35);
+ for(let wx=b.x+27;wx<b.x+b.w-20;wx+=52){rr(wx,b.y+57,30,35,5,'#c7e9e9','#587082');ctx.fillStyle='#ffffff66';ctx.fillRect(wx+4,b.y+61,5,26)}
+ ctx.fillStyle='#775b4c';rr(b.x+b.w/2-18,b.y+b.h-44,36,44,7,'#8e654e');ctx.fillStyle='#f7e9c2';ctx.beginPath();ctx.arc(b.x+b.w/2+9,b.y+b.h-22,2,0,Math.PI*2);ctx.fill();
+}
+function drawTree(x,y){ctx.fillStyle='#334a39';ctx.fillRect(x-4,y+7,8,18);ctx.fillStyle='#517c58';ctx.beginPath();ctx.arc(x,y,17,0,Math.PI*2);ctx.fill();ctx.fillStyle='#82ad70';ctx.beginPath();ctx.arc(x-5,y-6,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d4ed9c';ctx.beginPath();ctx.arc(x+5,y-4,5,0,Math.PI*2);ctx.fill()}
+function drawRestroomSign(){ctx.save();rr(bathroom.x+bathroom.w-32,bathroom.y+48,25,30,6,'#eff8ee','#496978');ctx.fillStyle='#375a65';ctx.font='bold 16px system-ui';ctx.textAlign='center';ctx.fillText('WC',bathroom.x+bathroom.w-19,bathroom.y+69);ctx.restore()}
+function drawCharacter(x,y,color,angle,isPlayer=false,name='',going=false){ctx.save();ctx.translate(x,y);ctx.fillStyle='#26314955';ctx.beginPath();ctx.ellipse(0,13,16,7,0,0,Math.PI*2);ctx.fill();
+ if(isPlayer){ctx.rotate(angle);ctx.fillStyle='#263650';rr(-11,-9,24,20,7,'#334b6e');ctx.fillStyle='#f5c99d';ctx.beginPath();ctx.arc(1,-12,10,0,Math.PI*2);ctx.fill();ctx.fillStyle='#4b3657';ctx.beginPath();ctx.arc(0,-17,9,Math.PI,Math.PI*2);ctx.fill();ctx.fillStyle='#ffcb55';rr(8,-4,20,8,3,'#ffcb55');ctx.fillStyle='#ff7e9e';ctx.beginPath();ctx.arc(25,0,3,0,Math.PI*2);ctx.fill();}
+ else{ctx.fillStyle=color;rr(-11,-11,22,22,7,color);ctx.fillStyle='#ffe0b9';ctx.beginPath();ctx.arc(0,-13,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#392d3e';ctx.beginPath();ctx.arc(-3,-14,1.3,0,Math.PI*2);ctx.arc(3,-14,1.3,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#965d60';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,-11,3,.2,Math.PI-.2);ctx.stroke();if(going){ctx.font='16px system-ui';ctx.textAlign='center';ctx.fillText('🚻',0,-32)}else if(name){ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillStyle='#24344c';ctx.fillText(name,0,29)}}ctx.restore()}
+function render(){ctx.clearRect(0,0,vw,vh);ctx.save();ctx.translate(-camera.x,-camera.y);drawGround();for(const b of buildings)drawBuilding(b);
+ // street lamps, shrubs, and park trees
+ for(const [x,y] of [[400,280],[1060,280],[400,530],[1090,530],[690,680],[860,680],[390,680],[1360,570]])drawTree(x,y);
+ drawRestroomSign();
+ for(const n of npcs){if(n.tagged>0){ctx.fillStyle='#fff0a5';ctx.font='bold 23px system-ui';ctx.textAlign='center';ctx.fillText('✦',n.x,n.y+5);ctx.fillStyle='#d8ddf1';ctx.font='10px system-ui';ctx.fillText('boing!',n.x,n.y+22)}else drawCharacter(n.x,n.y,n.color,n.angle,false,n.name,n.going)}
+ for(const s of shots){ctx.fillStyle='#fff7bd';ctx.beginPath();ctx.arc(s.x,s.y,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ff9f74';ctx.beginPath();ctx.arc(s.x-2,s.y-2,2,0,Math.PI*2);ctx.fill()}
+ for(const p of particles){if(splats){ctx.globalAlpha=Math.max(0,p.t/.55);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,3.8,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}}
+ drawCharacter(player.x,player.y,'',player.angle,true);ctx.restore();
+ // subtle target hint ring
+ let nearest=null,best=220;for(const n of npcs){if(n.tagged>0||n.going)continue;const d=dist(player,n);if(d<best){best=d;nearest=n}}if(nearest){ctx.strokeStyle='#ffffff91';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(nearest.x-camera.x,nearest.y-camera.y,21,0,Math.PI*2);ctx.stroke();ctx.setLineDash([])}
+}
+function frame(now){const dt=Math.min(.04,(now-lastTime)/1000||0);lastTime=now;update(dt);render();requestAnimationFrame(frame)}
+requestAnimationFrame(frame);updateScore();
+</script>
+
+</body>
+</html>
